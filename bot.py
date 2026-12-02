@@ -7,7 +7,6 @@ from telegram import (
     InlineKeyboardButton,
     InlineKeyboardMarkup,
     WebAppInfo,
-    FSInputFile,
 )
 from telegram.ext import (
     Application,
@@ -56,12 +55,13 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     ])
 
     if os.path.isfile(WELCOME_IMAGE):
-        await update.message.reply_photo(
-            photo=FSInputFile(WELCOME_IMAGE),
-            caption=text,
-            parse_mode="HTML",
-            reply_markup=keyboard,
-        )
+        with open(WELCOME_IMAGE, "rb") as photo:
+            await update.message.reply_photo(
+                photo=photo,
+                caption=text,
+                parse_mode="HTML",
+                reply_markup=keyboard,
+            )
     else:
         await update.message.reply_text(
             text,
