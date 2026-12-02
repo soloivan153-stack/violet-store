@@ -7,6 +7,7 @@ from telegram import (
     InlineKeyboardButton,
     InlineKeyboardMarkup,
     WebAppInfo,
+    FSInputFile,
 )
 from telegram.ext import (
     Application,
@@ -14,28 +15,25 @@ from telegram.ext import (
     ContextTypes,
 )
 
-# ==============================
-# НАСТРОЙКИ
-# ==============================
-
 BOT_TOKEN = os.getenv("BOT_TOKEN")
+WEBAPP_URL = os.getenv(
+    "WEBAPP_URL",
+    "https://soloivan153-stack.github.io/violet-store/"
+)
+WEBHOOK_SECRET = os.getenv("WEBHOOK_SECRET")
+RENDER_HOST = os.getenv("RENDER_EXTERNAL_HOSTNAME")
 
-WEBAPP_URL = "https://soloivan153-stack.github.io/violet-store/"
-WELCOME_IMAGE = "welcome.jpg"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+WELCOME_IMAGE = os.path.join(BASE_DIR, "welcome.jpg")
 
 logging.basicConfig(
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     level=logging.INFO,
 )
+logger = logging.getLogger(__name__)
 
-# ==============================
-# ПРИВЕТСТВИЕ
-# ==============================
 
-async def start(
-    update: Update,
-    context: ContextTypes.DEFAULT_TYPE
-):
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     text = (
         "👋 <b>Привет!</b>\n\n"
         "Добро пожаловать в <b>Violet Store!</b> 💙\n\n"
@@ -58,13 +56,12 @@ async def start(
     ])
 
     if os.path.isfile(WELCOME_IMAGE):
-        with open(WELCOME_IMAGE, "rb") as photo:
-            await update.message.reply_photo(
-                photo=photo,
-                caption=text,
-                parse_mode="HTML",
-                reply_markup=keyboard,
-            )
+        await update.message.reply_photo(
+            photo=FSInputFile(WELCOME_IMAGE),
+            caption=text,
+            parse_mode="HTML",
+            reply_markup=keyboard,
+        )
     else:
         await update.message.reply_text(
             text,
@@ -73,14 +70,7 @@ async def start(
         )
 
 
-# ==============================
-# ПОМОЩЬ
-# ==============================
-
-async def help_command(
-    update: Update,
-    context: ContextTypes.DEFAULT_TYPE
-):
+async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
         "💙 <b>Violet Store — помощь</b>\n\n"
         "🛒 Открыть магазин — кнопка Mini App.\n"
@@ -89,23 +79,31 @@ async def help_command(
     )
 
 
-# ==============================
-# ЗАПУСК
-# ==============================
-
 def main():
     if not BOT_TOKEN:
-        raise RuntimeError(
-            "Не задан BOT_TOKEN. Укажи токен через переменную окружения."
-        )
+        raise RuntimeError("Не задан BOT_TOKEN")
+
+    if not WEBHOOK_SECRET:
+        raise RuntimeError("Не задан WEBHOOK_SECRET")
+
+    if not RENDER_HOST:
+        raise RuntimeError("Не найден RENDER_EXTERNAL_HOSTNAME")
 
     app = Application.builder().token(BOT_TOKEN).build()
 
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("help", help_command))
 
-    print("Violet Store запущен!")
-    app.run_polling()
+    print("Violet Store запускается через webhook...")
+
+    app.run_webhook(
+        listen="0.0.0.0",
+        port=int(os.environ.get("PORT", "10000")),
+        url_path=WEBHOOK_SECRET,
+        webhook_url=f"https://{RENDER_HOST}/{WEBHOOK_SECRET}",
+        secret_token=WEBHOOK_SECRET,
+        allowed_updates=Update.ALL_TYPES,
+    )
 
 
 if __name__ == "__main__":
