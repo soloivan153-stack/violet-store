@@ -3,67 +3,212 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Violet Store</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b0912;color:white;font-family:Arial,sans-serif}
-header{padding:25px;background:#171125;border-bottom:1px solid #392456}
-.logo{font-size:25px;font-weight:bold;color:#b78aff}
-main{max-width:900px;margin:auto;padding:25px 16px}
-.hero{padding:30px 20px;border-radius:20px;background:linear-gradient(130deg,#462477,#171125)}
-.hero h1{font-size:30px}
-.hero p{color:#d2c4e7}
-h2{margin-top:30px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.card{background:#191426;border:1px solid #392456;border-radius:17px;padding:17px}
-.icon{font-size:35px}
-.card p{color:#aaa0b9;font-size:14px}
-.price{font-weight:bold;margin:15px 0}
-button{background:#8951df;color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:bold}
-footer{text-align:center;color:#81778e;padding:30px;font-size:12px}
-@media(max-width:450px){.grid{grid-template-columns:1fr}}
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#142238;--blue:#16b9ff;--cyan:#37d5ff;--muted:#8295ad}
+body{margin:0;background:var(--bg);color:#f4f8ff;font-family:Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+.top{height:72px;border-bottom:1px solid #1d3048;background:#0c1422;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:10}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--blue)}
+.user{display:flex;align-items:center;gap:12px}
+.avatar{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#087ebd,#31d7ff);display:grid;place-items:center;font-weight:bold}
+.balance{border:1px solid #245071;background:#10263b;padding:10px 15px;border-radius:12px;color:#67d8ff;font-size:13px}
+.layout{max-width:1180px;margin:auto;padding:28px 20px 100px;display:grid;grid-template-columns:215px 1fr;gap:24px}
+.sidebar{background:#0d1726;border:1px solid #1b2b42;border-radius:18px;padding:17px;height:max-content;position:sticky;top:95px}
+.side-title{color:#71859f;font-size:11px;letter-spacing:2px;margin:5px 10px 15px}
+.nav{width:100%;border:0;background:transparent;color:#9badc4;text-align:left;padding:13px 12px;border-radius:11px;margin:3px 0;transition:.2s}
+.nav:hover,.nav.active{background:#12304a;color:#54d4ff;transform:translateX(3px)}
+.content{min-width:0}
+.welcome{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:10px}
+h1{font-size:26px;margin:0 0 8px}
+.sub{font-size:13px;color:var(--muted)}
+.online{color:#56dba5;font-size:12px}
+.hero{padding:27px;border:1px solid #1e5274;border-radius:19px;background:linear-gradient(115deg,#103b5b,#102238 65%,#102b43);position:relative;overflow:hidden;margin-bottom:19px;animation:up .6s ease}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-65px;top:-95px;background:#1cbcff30;filter:blur(20px)}
+.hero small{color:#66d7ff;letter-spacing:2px}
+.hero h2{font-size:25px;margin:12px 0}
+.hero p{font-size:13px;color:#a8c0d7;line-height:1.6;max-width:440px}
+.primary{border:0;border-radius:10px;background:linear-gradient(120deg,#0ba8ed,#36d4ff);color:#041421;padding:12px 17px;font-weight:800;box-shadow:0 5px 20px #10baff22;transition:.2s}
+.primary:hover{transform:scale(1.06);box-shadow:0 0 25px #20c6ff66}
+.primary:active{transform:scale(.94)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0 28px}
+.stat{background:var(--panel);border:1px solid #1c304a;border-radius:15px;padding:17px;transition:.25s;animation:up .7s ease}
+.stat:hover{transform:translateY(-5px);border-color:#168dc1;box-shadow:0 10px 30px #009dff17}
+.stat-icon{font-size:22px}
+.stat-label{font-size:12px;color:var(--muted);margin:12px 0 7px}
+.stat-value{font-size:22px;font-weight:800}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 15px}
+.section-head h2{font-size:19px;margin:0}
+.section-head span{font-size:12px;color:#5bcfff}
+.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.product{background:linear-gradient(145deg,#132238,#0e1929);border:1px solid #203752;border-radius:16px;padding:17px;transition:transform .25s,border-color .25s,box-shadow .25s;animation:up .6s ease}
+.product:hover{transform:translateY(-7px) scale(1.02);border-color:#22bdf6;box-shadow:0 12px 30px #009dff20}
+.product-icon{height:90px;border-radius:12px;background:linear-gradient(135deg,#123f60,#14283e);display:grid;place-items:center;font-size:37px}
+.product h3{font-size:15px;margin:15px 0 7px}
+.product p{font-size:12px;color:#8da2ba;line-height:1.5;min-height:34px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
+.price{font-weight:800;color:#64d9ff}
+.add{border:1px solid #17648a;background:#10304a;color:#63d5ff;border-radius:9px;padding:9px 12px;transition:.2s}
+.add:hover{background:#1476a6;color:white;transform:scale(1.06)}
+.add:active{transform:scale(.9)}
+.bottom{display:none}
+.page{display:none}
+.page.active{display:block;animation:up .3s ease}
+.empty{padding:25px;background:#101a2b;border:1px solid #1b3049;border-radius:14px;color:#91a6bf}
+footer{text-align:center;color:#53677f;font-size:11px;padding:30px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){
+ .layout{display:block;padding:20px 14px 100px}
+ .sidebar{display:none}
+ .top{padding:0 15px}
+ .logo{font-size:19px}
+ .balance{padding:9px;font-size:11px}
+ .stats{gap:8px}
+ .stat{padding:12px 10px}
+ .stat-value{font-size:17px}
+ .stat-label{font-size:10px}
+ .catalog{gap:10px}
+ .product{padding:12px}
+ .product-bottom{align-items:flex-start;flex-direction:column}
+ .bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:#0b1422f5;border-top:1px solid #20344d;padding:9px 5px calc(9px + env(safe-area-inset-bottom));justify-content:space-around;z-index:20;backdrop-filter:blur(15px)}
+ .bottom button{background:transparent;color:#8398b3;border:0;font-size:11px;padding:8px 10px}
+ .bottom button.active{color:#47cfff}
+ h1{font-size:22px}
+ .hero{padding:22px}
+}
 </style>
 </head>
 <body>
-<header><div class="logo">VIOLET STORE</div></header>
-<main>
-<section class="hero">
-<h1>Добро пожаловать 💜</h1>
-<p>Магазин цифровых товаров и услуг прямо в Telegram.</p>
-</section>
-<h2>Каталог товаров</h2>
-<div class="grid">
-<div class="card">
-<div class="icon">🎨</div>
-<h3>Графический набор</h3>
-<p>Цифровые материалы для творчества.</p>
-<div class="price">299 ₽</div>
-<button onclick="alert('Открой магазин через Telegram для оформления заказа')">Подробнее</button>
+<header class="top">
+ <div class="logo">VIOLET<span> STORE</span></div>
+ <div class="user">
+  <div class="balance">💎 0 ₽</div>
+  <div class="avatar">V</div>
+ </div>
+</header>
+
+<div class="layout">
+ <aside class="sidebar">
+  <div class="side-title">МЕНЮ</div>
+  <button class="nav active" onclick="showPage('home',this)">⌂ Главная</button>
+  <button class="nav" onclick="showPage('catalog',this)">▦ Каталог</button>
+  <button class="nav" onclick="showPage('cart',this)">🛒 Корзина <span id="sideCount"></span></button>
+  <button class="nav" onclick="showPage('orders',this)">▤ Мои заказы</button>
+  <button class="nav" onclick="showPage('profile',this)">◉ Профиль</button>
+ </aside>
+
+ <main class="content">
+  <section id="home" class="page active">
+   <div class="welcome">
+    <div><h1>Главная панель</h1><div class="sub">Добро пожаловать в Violet Store</div></div>
+    <div class="online">● Система работает</div>
+   </div>
+   <div class="hero">
+    <small>VIOLET STORE • DIGITAL</small>
+    <h2>Всё необходимое<br>в одном месте.</h2>
+    <p>Удобный каталог цифровых товаров и услуг. Выбирай, добавляй в корзину и оформляй заказ.</p>
+    <button class="primary" onclick="showPage('catalog')">Открыть каталог →</button>
+   </div>
+   <div class="stats">
+    <div class="stat"><div class="stat-icon">💎</div><div class="stat-label">Баланс</div><div class="stat-value">0 ₽</div></div>
+    <div class="stat"><div class="stat-icon">🛍️</div><div class="stat-label">Покупок</div><div class="stat-value" id="purchaseCount">0</div></div>
+    <div class="stat"><div class="stat-icon">⭐</div><div class="stat-label">Статус</div><div class="stat-value">Новичок</div></div>
+   </div>
+   <div class="section-head"><h2>Популярные товары</h2><span>Смотреть все →</span></div>
+   <div class="catalog" id="homeProducts"></div>
+  </section>
+
+  <section id="catalog" class="page">
+   <div class="welcome"><div><h1>Каталог</h1><div class="sub">Выбери подходящий товар</div></div></div>
+   <div class="catalog" id="allProducts"></div>
+  </section>
+
+  <section id="cart" class="page">
+   <h1>Корзина 🛒</h1><p class="sub">Твои выбранные товары</p>
+   <div id="cartItems" class="empty">Корзина пока пуста.</div>
+   <div style="margin-top:18px"><button class="primary" onclick="checkout()">Оформить заказ</button></div>
+  </section>
+
+  <section id="orders" class="page">
+   <h1>Мои заказы</h1><p class="sub">История твоих покупок</p>
+   <div class="empty">Пока заказов нет.</div>
+  </section>
+
+  <section id="profile" class="page">
+   <h1>Мой профиль</h1><p class="sub">Информация об аккаунте магазина</p>
+   <div class="stat" style="margin-top:20px">
+    <div class="avatar">V</div><h2>Пользователь</h2>
+    <p class="sub">Добро пожаловать в Violet Store!</p>
+   </div>
+  </section>
+  <footer>Violet Store © 2026</footer>
+ </main>
 </div>
-<div class="card">
-<div class="icon">✨</div>
-<h3>Набор стикеров</h3>
-<p>Авторские цифровые стикеры.</p>
-<div class="price">149 ₽</div>
-<button onclick="alert('Открой магазин через Telegram для оформления заказа')">Подробнее</button>
-</div>
-<div class="card">
-<div class="icon">🧩</div>
-<h3>Цифровой шаблон</h3>
-<p>Готовый шаблон для личного использования.</p>
-<div class="price">199 ₽</div>
-<button onclick="alert('Открой магазин через Telegram для оформления заказа')">Подробнее</button>
-</div>
-<div class="card">
-<div class="icon">💜</div>
-<h3>Оформление профиля</h3>
-<p>Помощь с дизайном и оформлением.</p>
-<div class="price">399 ₽</div>
-<button onclick="alert('Открой магазин через Telegram для оформления заказа')">Подробнее</button>
-</div>
-</div>
-</main>
-<footer>Violet Store © 2026</footer>
+
+<nav class="bottom">
+ <button class="active" onclick="mobilePage('home',this)">⌂<br>Главная</button>
+ <button onclick="mobilePage('catalog',this)">▦<br>Каталог</button>
+ <button onclick="mobilePage('cart',this)">🛒<br>Корзина</button>
+ <button onclick="mobilePage('orders',this)">▤<br>Заказы</button>
+ <button onclick="mobilePage('profile',this)">◉<br>Профиль</button>
+</nav>
+
+<script>
+const tg=window.Telegram?.WebApp;
+tg?.ready();tg?.expand();
+
+const products=[
+ {id:1,name:"Графический набор",desc:"Цифровые материалы для творчества.",price:299,icon:"🎨"},
+ {id:2,name:"Набор стикеров",desc:"Авторские стикеры для Telegram.",price:149,icon:"✨"},
+ {id:3,name:"Цифровой шаблон",desc:"Готовый шаблон для личного использования.",price:199,icon:"🧩"},
+ {id:4,name:"Оформление профиля",desc:"Помощь с дизайном и оформлением.",price:399,icon:"💠"}
+];
+const cart={};
+
+function productCard(p){
+ return `<article class="product">
+ <div class="product-icon">${p.icon}</div>
+ <h3>${p.name}</h3><p>${p.desc}</p>
+ <div class="product-bottom"><span class="price">${p.price} ₽</span>
+ <button class="add" onclick="addToCart(${p.id})">＋ Добавить</button></div>
+ </article>`;
+}
+function render(){
+ document.getElementById("allProducts").innerHTML=products.map(productCard).join("");
+ document.getElementById("homeProducts").innerHTML=products.slice(0,2).map(productCard).join("");
+ const entries=products.filter(p=>cart[p.id]);
+ const count=entries.reduce((s,p)=>s+cart[p.id],0);
+ document.getElementById("sideCount").textContent=count?`(${count})`:"";
+ document.getElementById("cartItems").innerHTML=entries.length?
+ entries.map(p=>`<div class="stat" style="margin:10px 0;display:flex;justify-content:space-between;align-items:center"><span>${p.icon} ${p.name} × ${cart[p.id]}</span><b>${p.price*cart[p.id]} ₽</b></div>`).join("")+
+ `<div class="stat">Итого: <b>${entries.reduce((s,p)=>s+p.price*cart[p.id],0)} ₽</b></div>`:
+ "Корзина пока пуста.";
+}
+function addToCart(id){
+ cart[id]=(cart[id]||0)+1;render();
+ tg?.HapticFeedback?.impactOccurred("light");
+}
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+}
+function mobilePage(id,btn){
+ showPage(id);
+ document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+}
+function checkout(){
+ const items=products.filter(p=>cart[p.id]).map(p=>({name:p.name,price:p.price,qty:cart[p.id]}));
+ if(!items.length){tg?.showAlert?.("Корзина пуста.");return;}
+ if(tg?.sendData){tg.sendData(JSON.stringify({type:"order",items}));}
+ else{alert("Открой магазин через Telegram, чтобы отправить заказ.");}
+}
+render();
+</script>
 </body>
 </html>
